@@ -1,0 +1,10 @@
+var x = 42;
+var y = true;
+var z = false;
+
+if (y) {
+    x = x + 8;
+}
+
+print x; // 50
+print z == false; // true

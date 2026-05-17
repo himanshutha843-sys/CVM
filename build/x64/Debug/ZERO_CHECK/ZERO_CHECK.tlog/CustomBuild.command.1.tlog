@@ -1,0 +1,10 @@
+^C:\USERS\HIMANSHU\DOWNLOADS\CVM++\BUILD\CMAKEFILES\30203FFC74CE71373A937B8F690040F7\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Himanshu/Downloads/CVM++ -BC:/Users/Himanshu/Downloads/CVM++/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/Himanshu/Downloads/CVM++/build/cvm_plus_plus.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

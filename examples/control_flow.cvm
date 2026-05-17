@@ -1,0 +1,11 @@
+// Control flow
+var a = 0;
+while (a < 5) {
+    if (a == 2) {
+        print a * 100;
+    } else {
+        print a;
+    }
+    a = a + 1;
+}
+// Outputs: 0, 1, 200, 3, 4
