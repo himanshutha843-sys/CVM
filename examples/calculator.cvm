@@ -1,39 +1,27 @@
 // CVM++ Sample Program: Basic Calculator Simulator
-// Since CVM++ currently doesn't support interactive user input,
+// Since CVM++ currently doesn't support interactive user input or strings,
 // this script evaluates predefined mathematical expressions.
-
-print "--- CVM++ Calculator ---";
 
 // Basic operations
 var a = 50;
 var b = 15;
 
-print "Values:";
-print "a = ";
-print a;
-print "b = ";
-print b;
+// Addition (a + b)
+print a + b; // Expect 65
 
-print "---";
-print "Addition (a + b):";
-print a + b;
+// Subtraction (a - b)
+print a - b; // Expect 35
 
-print "Subtraction (a - b):";
-print a - b;
+// Multiplication (a * b)
+print a * b; // Expect 750
 
-print "Multiplication (a * b):";
-print a * b;
+// Division (a / b)
+print a / b; // Expect 3
 
-print "Division (a / b):";
-print a / b;
-
-// Complex expression
-print "---";
-print "Complex Expression (a + b * 2 - 10):";
-print a + b * 2 - 10;
+// Complex Expression (a + b * 2 - 10)
+print a + b * 2 - 10; // Expect 70
 
 // Exponentiation by loop (since there's no ^ operator)
-print "---";
 var base = 2;
 var exp = 8;
 var result = 1;
@@ -44,7 +32,5 @@ while (i < exp) {
     i = i + 1;
 }
 
-print "Exponentiation (2 ^ 8):";
-print result;
-
-print "--- Done ---";
+// Exponentiation (2 ^ 8)
+print result; // Expect 256
