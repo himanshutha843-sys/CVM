@@ -3,7 +3,7 @@ How to run the CVM++ Compiler and VM
 
 Building the Project
 --------------------
-You can build the project using CMake:
+You can build the project using CMake. This process is the same on Windows, macOS, and Linux:
 1. Open your terminal in the project root directory.
 2. Run the following commands:
    mkdir build
@@ -11,28 +11,37 @@ You can build the project using CMake:
    cmake ..
    cmake --build .
 
-This will generate the `cvm` executable (or `cvm.exe` on Windows).
-
-Running the Compiler (AOT)
+Running the Compiler & VM
 --------------------------
+Note: Depending on your operating system and compiler, the `cvm` executable is generated in different locations:
+- Linux / macOS: `./cvm`
+- Windows (MSVC): `.\Debug\cvm.exe`
+
+(The examples below use the Windows path. If you are on Linux/macOS, simply replace `.\Debug\cvm.exe` with `./cvm`).
+
+1. Running the Compiler (AOT)
 To compile a source script (`.cvm`) into a bytecode file (`.cvmb`), use the `-c` flag:
-   ./cvm -c ../examples/calculator.cvm calculator.cvmb
+   .\Debug\cvm.exe -c ..\examples\calculator.cvm calculator.cvmb
 
 This will output a binary file `calculator.cvmb` which contains the serialized bytecode.
 
-Running the Virtual Machine
----------------------------
+2. Running the Virtual Machine
 To execute a compiled bytecode file on the virtual machine, use the `-r` flag:
-   ./cvm -r calculator.cvmb
+   .\Debug\cvm.exe -r calculator.cvmb
 
-Other Modes
------------
-- REPL (Interactive Mode): Run `./cvm` with no arguments to start the interactive prompt.
-- JIT Interpreter: Run `./cvm ../examples/calculator.cvm` to parse, compile, and run in one step without saving a bytecode file.
+3. JIT Interpreter Mode
+Run a script to parse, compile, and execute in memory all in one step:
+   .\Debug\cvm.exe ..\examples\basic_math.cvm
+
+4. REPL (Interactive Mode)
+Run the executable with no arguments to start the interactive prompt:
+   .\Debug\cvm.exe
 
 Example Workflow (Calculator)
 -----------------------------
 1. Compile the script:
-   ./cvm -c ../examples/calculator.cvm calculator.cvmb
+   .\Debug\cvm.exe -c ..\examples\calculator.cvm calculator.cvmb
 2. Run the bytecode:
-   ./cvm -r calculator.cvmb
+   .\Debug\cvm.exe -r calculator.cvmb
+3. Run the test suite:
+   ctest -C Debug -V
